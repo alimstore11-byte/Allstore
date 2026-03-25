@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://murahbanget.netlify.app/sitemap.xml

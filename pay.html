@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembayaran Top Up</title>
+<style>
+body { font-family: Arial, sans-serif; background: #000; color: #fff; padding: 20px; text-align: center; }
+.card { background: #1a1a1a; padding: 20px; border-radius: 12px; margin: 20px auto; max-width: 500px; box-shadow: 0 2px 10px rgba(0,0,0,0.7); }
+h2 { color: #00d4ff; margin-bottom: 15px; }
+.info { margin: 8px 0; font-size: 16px; }
+.btn { display: inline-block; margin-top: 10px; padding: 12px 25px; border-radius: 10px; background: #00d4ff; color: #000; font-weight: bold; text-decoration: none; transition: 0.3s; width: 80%; }
+.btn:hover { background: #00a1c6; transform: scale(1.05); }
+
+/* Tambahan Style Baru */
+.btn-dana { background: #118eea; color: #fff; margin-bottom: 10px; } /* Warna Khas DANA */
+.upload-section { margin-top: 20px; border-top: 1px solid #333; padding-top: 20px; }
+input[type="file"] { margin: 10px 0; color: #ccc; }
+.note { font-size: 12px; color: #888; margin-top: 5px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Konfirmasi Pembayaran</h2>
+<p class="info" id="infoGame"></p>
+<p class="info" id="infoUser"></p>
+<p class="info" id="infoServer"></p>
+<p class="info" id="infoItem"></p>
+<p class="info" id="infoHarga"></p>
+<p class="info" id="infoAdmin"></p>
+<p class="info" id="infoTotal"></p>
+
+<div class="upload-section">
+    <p class="info" style="font-weight:bold;">Langkah Pembayaran:</p>
+    <a href="https://link.dana.id/qr/5m886r8" id="danaBtn" class="btn btn-dana">1. Klik Bayar via DANA</a>
+    <p class="note">*Pastikan nominal sesuai dengan Total Bayar</p>
+    
+    <div style="margin-top:20px;">
+        <p class="info">2. Upload Bukti Pembayaran:</p>
+        <input type="file" id="buktiBayar" accept="image/*">
+    </div>
+
+    <a href="#" id="waBtn" class="btn">3. Kirim ke WhatsApp</a>
+</div>
+</div>
+
+<script>
+// Ambil parameter URL (Kodingan awal Anda tidak berubah)
+const params = new URLSearchParams(window.location.search);
+const game = params.get('game') || '';
+const userid = params.get('userid') || '';
+const server = params.get('server') || '';
+const item = params.get('item') || '';
+let price = parseInt(params.get('price')) || 0;
+let admin = parseInt(params.get('admin')) || 0;
+let total = price + admin;
+
+// Tampilkan info (Kodingan awal Anda tidak berubah)
+document.getElementById('infoGame').innerText = `Game: ${game}`;
+document.getElementById('infoUser').innerText = `User ID: ${userid}`;
+document.getElementById('infoServer').innerText = `Server/Zona: ${server}`;
+document.getElementById('infoItem').innerText = `Item: ${item}`;
+document.getElementById('infoHarga').innerText = `Harga: Rp ${price.toLocaleString()}`;
+document.getElementById('infoAdmin').innerText = `Biaya Admin: Rp ${admin.toLocaleString()}`;
+document.getElementById('infoTotal').innerText = `Total Bayar: Rp ${total.toLocaleString()}`;
+
+// Nomor WA tujuan
+const waNumber = '6282278538889';
+
+// LOGIKA BARU: Kirim WA beserta status bukti
+document.getElementById('waBtn').addEventListener('click', function(e) {
+    const fileInput = document.getElementById('buktiBayar');
+    let fileStatus = fileInput.files.length > 0 ? "✅ SUDAH TERLAMPIR" : "❌ BELUM TERLAMPIR";
+
+    const waMessage = `Halo,%0ASaya sudah melakukan pembayaran via DANA.%0A%0A*DETAIL PESANAN:*%0AGame: ${game}%0AUser ID: ${userid}%0AServer/Zona: ${server}%0AItem: ${item}%0ATotal Bayar: Rp ${total.toLocaleString()}%0A%0ABukti Bayar: ${fileStatus}%0A%0A_Mohon segera diproses ya admin!_`;
+    
+    this.href = `https://wa.me/${waNumber}?text=${waMessage}`;
+});
+
+// Update Link DANA (Ganti teks di href jika ingin ke QR DANA Anda)
+// Catatan: Anda bisa mengganti https://link.dana.id/qr/xxx dengan link QR DANA Bisnis Anda
+</script>
+
+</body>
+</html>

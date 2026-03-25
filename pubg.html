@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Top Up PUBG</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+body{font-family:Arial;margin:0;padding:20px;background:#000;color:#e0e0e0;overflow-x:hidden;position:relative;}
+.shape{position:absolute;width:40px;height:40px;background:rgba(255,0,0,0.2);border-radius:8px;animation:float 10s linear infinite;}
+@keyframes float{0%{transform:translateY(110vh) translateX(0) rotate(0deg);}100%{transform:translateY(-20vh) translateX(100vw) rotate(360deg);}}
+.container{max-width:1000px;margin:auto;position:relative;z-index:2;}
+h2{text-align:center;margin-bottom:20px;color:#fff;}
+.form-group{margin-bottom:15px;}
+label{display:block;margin-bottom:5px;font-weight:bold;}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid #555;background:#1a1a1a;color:#fff;}
+input:focus{outline:none;border-color:#00d4ff;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:15px;margin-top:20px;}
+.card{background:#1a1a1a;padding:15px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,0.7);transition:transform 0.2s,box-shadow 0.2s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 5px 15px rgba(0,0,0,0.9);}
+.item-title{font-size:18px;font-weight:bold;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.item-title i{color:#ff9900;}
+.price-new{color:#ff9900;font-size:20px;font-weight:bold;margin-bottom:8px;}
+.btn{display:block;text-align:center;background:#ff9900;color:#000;padding:10px;border-radius:10px;text-decoration:none;font-weight:bold;transition:background 0.3s,transform 0.2s;}
+.btn:hover{background:#cc7a00;transform:scale(1.05);}
+.back-btn{display:inline-block;background:#6c757d;color:white;padding:12px 25px;border-radius:10px;text-decoration:none;font-size:16px;transition:background 0.3s,transform 0.2s;margin-top:25px;}
+.back-btn:hover{background:#505050;transform:scale(1.05);}
+</style>
+</head>
+<body>
+
+<!-- Animated Shapes -->
+<div class="shape" style="top:10%; left:5%; width:50px; height:50px;"></div>
+<div class="shape" style="top:50%; left:15%; width:30px; height:30px;"></div>
+<div class="shape" style="top:80%; left:70%; width:60px; height:60px;"></div>
+<div class="shape" style="top:30%; left:85%; width:40px; height:40px;"></div>
+
+<div class="container">
+<h2>Top Up PUBG Mobile</h2>
+
+<div class="form-group">
+<label for="userid">User ID:</label>
+<input type="text" id="userid" placeholder="Masukkan User ID">
+</div>
+
+<div class="form-group">
+<label for="server">Zona / Server:</label>
+<input type="text" id="server" placeholder="Masukkan Zona / Server (bebas)">
+</div>
+
+<div class="grid">
+<!-- Paket UC -->
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 60 UC</div><div class="price-new">Rp 17.200</div><a class="btn" href="#" onclick="beli('60 UC',17200,'PUBG')">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 325 UC</div><div class="price-new">Rp 86.000</div><a class="btn" href="#" onclick="beli('325 UC',86000,'PUBG')">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 660 UC</div><div class="price-new">Rp 172.000</div><a class="btn" href="#" onclick="beli('660 UC',172000,'PUBG')">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 1800 UC</div><div class="price-new">Rp 430.000</div><a class="btn" href="#" onclick="beli('1800 UC',430000,'PUBG')">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 3850 UC</div><div class="price-new">Rp 860.000</div><a class="btn" href="#" onclick="beli('3850 UC',860000,'PUBG')">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 8100 UC</div><div class="price-new">Rp 1.720.000</div><a class="btn" href="#" onclick="beli('8100 UC',1720000,'PUBG')">Beli</a></div>
+</div>
+
+<div style="text-align:center;"><a class="back-btn" href="index.html">Kembali</a></div>
+
+<script>
+function beli(item, price, game){
+    const userid = document.getElementById('userid').value.trim();
+    const server = document.getElementById('server').value.trim();
+    if(!userid || !server){
+        alert('Silakan masukkan User ID dan Zona/Server terlebih dahulu!');
+        return;
+    }
+    const admin = 3000;
+    const total = price + admin;
+    const konfirmasi = confirm(`Item: ${item}\nHarga Barang: Rp ${price.toLocaleString()}\nBiaya Admin: Rp ${admin.toLocaleString()}\nTotal Bayar: Rp ${total.toLocaleString()}\n\nLanjutkan ke pembayaran?`);
+    if(!konfirmasi) return;
+    window.location.href = `pay.html?game=${encodeURIComponent(game)}&item=${encodeURIComponent(item)}&price=${total}&userid=${encodeURIComponent(userid)}&server=${encodeURIComponent(server)}`;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Top Up Free Fire</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+body{font-family:Arial;margin:0;padding:20px;background:#000;color:#e0e0e0;overflow-x:hidden;position:relative;}
+.shape{position:absolute;width:40px;height:40px;background:rgba(255,255,0,0.2);border-radius:8px;animation:float 10s linear infinite;}
+@keyframes float{0%{transform:translateY(110vh) translateX(0) rotate(0deg);}100%{transform:translateY(-20vh) translateX(100vw) rotate(360deg);}}
+.container{max-width:1000px;margin:auto;position:relative;z-index:2;}
+h2{text-align:center;margin-bottom:20px;color:#fff;}
+.form-group{margin-bottom:15px;}
+label{display:block;margin-bottom:5px;font-weight:bold;}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid #555;background:#1a1a1a;color:#fff;}
+input:focus{outline:none;border-color:#00d4ff;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:15px;margin-top:20px;}
+.card{background:#1a1a1a;padding:15px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,0.7);transition:transform 0.2s,box-shadow 0.2s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 5px 15px rgba(0,0,0,0.9);}
+.item-title{font-size:18px;font-weight:bold;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.item-title i{color:#00d4ff;}
+.price-new{color:#00d4ff;font-size:20px;font-weight:bold;margin-bottom:8px;}
+.btn{display:block;text-align:center;background:#00d4ff;color:#000;padding:10px;border-radius:10px;text-decoration:none;font-weight:bold;transition:background 0.3s,transform 0.2s;}
+.btn:hover{background:#00a1c6;transform:scale(1.05);}
+.back-btn{display:inline-block;background:#6c757d;color:white;padding:12px 25px;border-radius:10px;text-decoration:none;font-size:16px;transition:background 0.3s,transform 0.2s;margin-top:25px;}
+.back-btn:hover{background:#505050;transform:scale(1.05);}
+</style>
+</head>
+<body>
+
+<div class="shape" style="top:10%; left:5%; width:50px; height:50px;"></div>
+<div class="shape" style="top:50%; left:15%; width:30px; height:30px;"></div>
+<div class="shape" style="top:80%; left:70%; width:60px; height:60px;"></div>
+<div class="shape" style="top:30%; left:85%; width:40px; height:40px;"></div>
+
+<div class="container">
+<h2>Top Up Free Fire</h2>
+
+<div class="form-group">
+<label for="userid">User ID:</label>
+<input type="text" id="userid" placeholder="Masukkan User ID">
+</div>
+
+<div class="form-group">
+<label for="server">Zona / Server:</label>
+<input type="text" id="server" placeholder="Masukkan Zona / Server (bebas)">
+</div>
+
+<div class="grid">
+<!-- Paket Diamond -->
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 5 Diamonds</div><div class="price-new">Rp 901</div><a class="btn" href="#" onclick="beli('5 DM',901)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 12 Diamonds</div><div class="price-new">Rp 1.802</div><a class="btn" href="#" onclick="beli('12 DM',1802)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 50 Diamonds</div><div class="price-new">Rp 7.207</div><a class="btn" href="#" onclick="beli('50 DM',7207)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 70 Diamonds</div><div class="price-new">Rp 9.009</div><a class="btn" href="#" onclick="beli('70 DM',9009)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 140 Diamonds</div><div class="price-new">Rp 18.018</div><a class="btn" href="#" onclick="beli('140 DM',18018)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 355 Diamonds</div><div class="price-new">Rp 45.045</div><a class="btn" href="#" onclick="beli('355 DM',45045)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 720 Diamonds</div><div class="price-new">Rp 90.090</div><a class="btn" href="#" onclick="beli('720 DM',90090)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 1450 Diamonds</div><div class="price-new">Rp 180.180</div><a class="btn" href="#" onclick="beli('1450 DM',180180)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 2180 Diamonds</div><div class="price-new">Rp 270.270</div><a class="btn" href="#" onclick="beli('2180 DM',270270)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 3640 Diamonds</div><div class="price-new">Rp 450.450</div><a class="btn" href="#" onclick="beli('3640 DM',450450)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 7290 Diamonds</div><div class="price-new">Rp 900.901</div><a class="btn" href="#" onclick="beli('7290 DM',900901)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 36500 Diamonds</div><div class="price-new">Rp 4.504.505</div><a class="btn" href="#" onclick="beli('36500 DM',4504505)">Beli</a></div>
+<div class="card"><div class="item-title"><i class="fa-solid fa-gem"></i> 73100 Diamonds</div><div class="price-new">Rp 9.009.009</div><a class="btn" href="#" onclick="beli('73100 DM',9009009)">Beli</a></div>
+</div>
+
+<div style="text-align:center;"><a class="back-btn" href="index.html">Kembali</a></div>
+
+<script>
+function beli(item, price){
+    const userid = document.getElementById('userid').value.trim();
+    const server = document.getElementById('server').value.trim();
+
+    if(!userid || !server){
+        alert('Silakan masukkan User ID dan Zona/Server terlebih dahulu!');
+        return;
+    }
+
+    const admin = 2000;
+    const total = Number(price) + admin; // pastikan sebagai number
+
+    const konfirmasi = confirm(
+        `Item: ${item}\n` +
+        `Harga: Rp ${Number(price).toLocaleString()}\n` +
+        `Biaya Admin: Rp ${admin.toLocaleString()}\n` +
+        `Total Bayar: Rp ${total.toLocaleString()}\n\n` +
+        `Tekan OK untuk melanjutkan ke pembayaran.`
+    );
+
+    if(konfirmasi){
+        const payUrl = `pay.html?game=Free%20Fire&userid=${encodeURIComponent(userid)}&server=${encodeURIComponent(server)}&item=${encodeURIComponent(item)}&price=${price}&admin=${admin}`;
+        window.location.href = payUrl;
+    }
+}
+</script>
+
+</body>
+</html>

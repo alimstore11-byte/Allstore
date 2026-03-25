@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL STORE - Topup Diamond Game Terpercaya</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- 1. DASAR & BACKGROUND ANIMASI --- */
+        body {
+            background-color: #080c12; 
+            color: #333; 
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            animation: bg-pulse 10s infinite alternate;
+        }
+
+        @keyframes bg-pulse {
+            0% { background-color: #080c12; }
+            50% { background-color: #0d1b2a; box-shadow: inset 0 0 100px rgba(0, 150, 255, 0.1); }
+            100% { background-color: #080c12; }
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            color: rgba(0, 150, 255, 0.1); 
+            font-size: 20px;
+            animation: fly 15s linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- 2. HEADER PREMIUM --- */
+        .header-kepo {
+            background-color: #0a0e14; 
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+            border-bottom: 2px solid #ffd700;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffae00 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ffffff;
+            overflow: hidden;
+            animation: yellow-glow-pulse 2s infinite;
+        }
+
+        .logo-icon i {
+            color: white;
+            font-size: 18px;
+            filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
+        }
+
+        .logo-kepo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-kepo span { 
+            color: #ffd700; 
+            font-weight: 900;
+            margin-left: 2px;
+            animation: yellow-text-pulse 2s infinite;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 18px;
+            color: #ffd700;
+            font-size: 20px;
+            animation: yellow-text-pulse 2s infinite;
+        }
+
+        @keyframes yellow-glow-pulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.6); border-color: #ffffff; }
+            50% { box-shadow: 0 0 25px rgba(255, 174, 0, 1), 0 0 10px rgba(255, 255, 255, 0.5); border-color: #ffd700; }
+        }
+
+        @keyframes yellow-text-pulse {
+            0%, 100% { text-shadow: 0 0 8px rgba(255, 215, 0, 0.6); color: #ffd700; }
+            50% { text-shadow: 0 0 18px rgba(255, 174, 0, 1), 0 0 10px rgba(255, 255, 255, 0.4); color: #ffffff; }
+        }
+
+        /* --- 3. SECTION SLIDER --- */
+        .slider-section {
+            background: linear-gradient(to bottom, #0a0e14, transparent); 
+            padding: 15px 0 40px 0;
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+            margin-bottom: 20px;
+        }
+
+        .slider-container {
+            width: 92%;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 150, 255, 0.2);
+            border: 2px solid #ffffff;
+            background: #000;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .slide { min-width: 100%; position: relative; }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 21 / 9;
+            object-fit: cover;
+            display: block;
+        }
+
+        .promo-text {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 11px;
+            background: rgba(0, 150, 255, 0.8);
+            padding: 5px 12px;
+            border-radius: 5px;
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-prev { left: 10px; }
+        .btn-next { right: 10px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .dot {
+            height: 6px;
+            width: 6px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 3px;
+            transition: 0.3s;
+        }
+
+        .dot.active { background-color: #0096ff; width: 15px; border-radius: 10px; }
+
+        /* --- 4. GRID GAME (EFEK BERKEDIP BIRU & KLIK) --- */
+        .section-label {
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 16px;
+            color: white; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 15px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.98); 
+            border-radius: 18px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid transparent;
+            transition: 0.3s ease;
+            position: relative;
+            overflow: hidden; 
+            cursor: pointer;
+            /* EFEK BERKEDIP CAHAYA BIRU */
+            animation: blue-neon-blink 1.5s infinite;
+        }
+
+        @keyframes blue-neon-blink {
+            0%, 100% { 
+                border-color: rgba(0, 150, 255, 0.2); 
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 5px rgba(0, 150, 255, 0.1); 
+            }
+            50% { 
+                border-color: rgba(0, 212, 255, 0.8); 
+                box-shadow: 0 0 20px rgba(0, 150, 255, 0.6), inset 0 0 10px rgba(0, 150, 255, 0.2); 
+            }
+        }
+
+        .game-card:active {
+            transform: scale(0.96) translateY(2px);
+            transition: 0.1s;
+        }
+
+        .game-card > * {
+            position: relative;
+            z-index: 2; 
+        }
+
+        .game-img {
+            width: 100%;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .game-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; color: #333; }
+
+        .btn-pilih {
+            background: linear-gradient(135deg, #0d1b2a 0%, #0096ff 100%); 
+            color: white;
+            padding: 8px 20px;
+            font-weight: bold;
+            border-radius: 20px;
+            text-decoration: none; 
+            display: inline-block; 
+            font-size: 12px;
+            box-shadow: 0 4px 10px rgba(0, 150, 255, 0.3);
+            border: 1px solid transparent;
+            transition: 0.2s;
+        }
+
+        /* --- 5. FOOTER --- */
+        .footer-container {
+            margin-top: 40px;
+            background-color: rgba(255, 255, 255, 0.05);
+            text-align: center;
+            padding: 35px 20px;
+            color: white;
+            border-top: 2px solid #ffd700;
+        }
+        .admin-info a { color: #0096ff; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="floating-shapes">
+        <i class="fas fa-play shape" style="left: 10%; animation-delay: 0s;"></i>
+        <i class="fas fa-circle shape" style="left: 25%; animation-delay: 5s;"></i>
+        <i class="fas fa-gem shape" style="left: 45%; animation-delay: 2s;"></i>
+        <i class="fas fa-fire shape" style="left: 65%; animation-delay: 8s;"></i>
+        <i class="fas fa-play shape" style="left: 85%; animation-delay: 4s;"></i>
+    </div>
+
+    <header class="header-kepo">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <div class="logo-kepo">ALL<span>STORE</span></div>
+        </div>
+        <div class="header-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <div class="slider-section">
+        <div class="slider-container">
+            <button class="nav-btn btn-prev" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+            <button class="nav-btn btn-next" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+            
+            <div class="slider-wrapper" id="mainSlider">
+                <div class="slide">
+                    <img src="naruto.jpg" alt="Iklan 1">
+                    <div class="promo-text">PROMO NEW MEMBER DISKON 50%</div>
+                </div>
+                <div class="slide">
+                    <img src="freefire.jpg" alt="Iklan 2">
+                    <div class="promo-text">WEEKLY DIAMOND PASS MURAH!</div>
+                </div>
+                <div class="slide">
+                    <img src="hayabusa.jpg" alt="Iklan 3">
+                    <div class="promo-text">FLASH SALE START 16.00 WIB</div>
+                </div>
+            </div>
+
+            <div class="slider-dots" id="sliderDots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-label"><i class="fas fa-fire" style="color:#ffd700"></i> TOP UP GAME POPULER</div>
+
+    <div class="game-grid">
+        <div class="game-card has-fire">
+            <img src="mlbblogo.png" class="game-img">
+            <div class="game-title">Mobile Legends</div>
+            <a href="mlbb.html" class="btn-pilih">Pilih</a>
+        </div>
+        <div class="game-card has-fire">
+            <img src="freefirelogo.png" class="game-img">
+            <div class="game-title">Free Fire</div>
+            <a href="freefire.html" class="btn-pilih">Pilih</a>
+        </div>
+        <div class="game-card has-fire">
+            <img src="pubglogo.png" class="game-img">
+            <div class="game-title">PUBG Mobile</div>
+            <a href="pubg.html" class="btn-pilih">Pilih</a>
+        </div>
+        <div class="game-card has-fire">
+            <img src="mcgglogo.jpeg" class="game-img">
+            <div class="game-title">Magic Chess</div>
+            <a href="magicchess.html" class="btn-pilih">Pilih</a>
+        </div>
+        <div class="game-card has-fire">
+            <img src="genshinlogo.png" class="game-img">
+            <div class="game-title">Genshin Impact</div>
+            <a href="genshin.html" class="btn-pilih">Pilih</a>
+        </div>
+        <div class="game-card has-fire">
+            <img src="valorantlogo.png" class="game-img">
+            <div class="game-title">Valorant</div>
+            <a href="valoran.html" class="btn-pilih">Pilih</a>
+        </div>
+        <div class="game-card has-fire">
+            <img src="higssdomino.jpeg" class="game-img">
+            <div class="game-title">Higgs Domino</div>
+            <a href="domino.html" class="btn-pilih">Pilih</a>
+        </div>
+        <div class="game-card has-fire">
+            <img src="pointblanklogo.jpg" class="game-img">
+            <div class="game-title">Point Blank</div>
+            <a href="pb.html" class="btn-pilih">Pilih</a>
+        </div>
+        <div class="game-card has-fire">
+            <img src="hoklogo.png" class="game-img">
+            <div class="game-title">Honor of Kings</div>
+            <a href="hok.html" class="btn-pilih">Pilih</a>
+        </div>
+    </div>
+
+    <div class="footer-container">
+        <div class="admin-info">
+            <p>Hubungi Admin ALL STORE:</p>
+            <p>📞 WA: <a href="tel:082278538889">082278538889</a></p>
+            <p>📸 IG: <a href="https://www.instagram.com/nuraliim86" target="_blank">@nuraliim86</a></p>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. SCRIPT SLIDER (TETAP) ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const wrapper = document.getElementById('mainSlider');
+
+        function updateSlider() {
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, index) => dot.classList.toggle('active', index === currentSlide));
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        setInterval(nextSlide, 5000);
+
+        // --- 2. SCRIPT: EFEK BLUE NEON CLICK + FIRE RIPPLE ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const gameCards = document.querySelectorAll('.game-card.has-fire');
+
+            gameCards.forEach(card => {
+                card.addEventListener('mousedown', createBlueFireRipple);
+                card.addEventListener('touchstart', createBlueFireRipple);
+            });
+
+            function createBlueFireRipple(e) {
+                const card = e.currentTarget;
+                const rect = card.getBoundingClientRect();
+                const pageX = e.touches ? e.touches[0].clientX : e.clientX;
+                const pageY = e.touches ? e.touches[0].clientY : e.clientY;
+                const originX = pageX - rect.left;
+                const originY = pageY - rect.top;
+
+                // 1. EFEK FLASH CAHAYA BIRU (RIPPLE)
+                const flash = document.createElement('span');
+                flash.style.position = 'absolute';
+                flash.style.left = `${originX}px`;
+                flash.style.top = `${originY}px`;
+                flash.style.width = '2px';
+                flash.style.height = '2px';
+                flash.style.background = 'rgba(0, 150, 255, 0.8)';
+                flash.style.boxShadow = '0 0 40px 20px rgba(0, 150, 255, 0.6)';
+                flash.style.borderRadius = '50%';
+                flash.style.pointerEvents = 'none';
+                flash.style.zIndex = '1';
+                flash.style.animation = 'blue-flash 0.5s ease-out forwards';
+                card.appendChild(flash);
+                setTimeout(() => flash.remove(), 500);
+
+                // 2. PARTIKEL API BIRU NEON
+                const particleCount = 40;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('span');
+                    particle.classList.add('blue-particle');
+                    const size = Math.random() * 5 + 2;
+                    particle.style.width = particle.style.height = `${size}px`;
+                    particle.style.left = `${originX}px`;
+                    particle.style.top = `${originY}px`;
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 60 + 20;
+                    const destX = Math.cos(angle) * distance;
+                    const destY = Math.sin(angle) * distance;
+                    const duration = Math.random() * 0.4 + 0.2;
+
+                    particle.style.position = 'absolute';
+                    particle.style.borderRadius = '50%';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.zIndex = '1';
+                    particle.style.background = 'cyan';
+                    particle.style.boxShadow = '0 0 8px cyan';
+                    particle.style.animation = `blue-particle-animate ${duration}s ease-out forwards`;
+                    particle.style.setProperty('--dest-x', `${destX}px`);
+                    particle.style.setProperty('--dest-y', `${destY}px`);
+
+                    card.appendChild(particle);
+                    setTimeout(() => particle.remove(), duration * 1000); 
+                }
+            }
+        });
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes blue-flash {
+                0% { transform: scale(1); opacity: 1; }
+                100% { transform: scale(50); opacity: 0; }
+            }
+            @keyframes blue-particle-animate {
+                0% { transform: scale(1) translate(0, 0); opacity: 1; }
+                100% { transform: scale(0) translate(var(--dest-x), var(--dest-y)); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
